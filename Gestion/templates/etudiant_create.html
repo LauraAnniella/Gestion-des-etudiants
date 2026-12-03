@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un étudiant{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un étudiant{% endblock %}
+
+{% block content %}
+<section class="table-section" style="max-width:800px;">
+
+  <div class="table-header">
+    <h3>{% if form.instance.pk %}✏️ Modifier{% else %}➕ Nouvel{% endif %} étudiant</h3>
+    <a href="{% url 'etudiant-list' %}" class="btn-secondary">
+      <i class="fas fa-arrow-left"></i> Retour
+    </a>
+  </div>
+
+  <form method="post" novalidate style="padding:10px;">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div style="background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:20px;">
+        <i class="fas fa-exclamation-triangle"></i> {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <!-- ========== SECTION IDENTITÉ ========== -->
+    <h4 style="color:#1e293b;margin:10px 0 15px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;font-size:1rem;">
+      <i class="fas fa-user" style="color:#3b82f6;"></i> Identité
+    </h4>
+
+    <div class="form-grid">
+      <!-- Matricule -->
+      <div class="form-group">
+        <label for="{{ form.matricule.id_for_label }}" class="form-label">
+          Matricule <span style="color:#ef4444;">*</span>
+        </label>
+        {{ form.matricule }}
+        {% if form.matricule.help_text %}
+          <small class="form-help">{{ form.matricule.help_text }}</small>
+        {% endif %}
+        {% for error in form.matricule.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Nom -->
+      <div class="form-group">
+        <label for="{{ form.nom.id_for_label }}" class="form-label">
+          Nom <span style="color:#ef4444;">*</span>
+        </label>
+        {{ form.nom }}
+        {% for error in form.nom.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Prénom -->
+      <div class="form-group">
+        <label for="{{ form.prenom.id_for_label }}" class="form-label">
+          Prénom <span style="color:#ef4444;">*</span>
+        </label>
+        {{ form.prenom }}
+        {% for error in form.prenom.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}" class="form-label">
+          Email
+        </label>
+        {{ form.email }}
+        {% for error in form.email.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group">
+        <label for="{{ form.telephone.id_for_label }}" class="form-label">
+          Téléphone
+        </label>
+        {{ form.telephone }}
+        {% for error in form.telephone.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ========== SECTION SCOLARITÉ ========== -->
+    <h4 style="color:#1e293b;margin:25px 0 15px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;font-size:1rem;">
+      <i class="fas fa-graduation-cap" style="color:#10b981;"></i> Scolarité
+    </h4>
+
+    <div class="form-grid">
+      <!-- Filière -->
+      <div class="form-group">
+        <label for="{{ form.filiere.id_for_label }}" class="form-label">
+          Filière
+        </label>
+        {{ form.filiere }}
+        {% for error in form.filiere.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Niveau -->
+      <div class="form-group">
+        <label for="{{ form.niveau.id_for_label }}" class="form-label">
+          Niveau <span style="color:#ef4444;">*</span>
+        </label>
+        {{ form.niveau }}
+        {% for error in form.niveau.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Moyenne -->
+      <div class="form-group">
+        <label for="{{ form.moyenne.id_for_label }}" class="form-label">
+          Moyenne /20
+        </label>
+        {{ form.moyenne }}
+        <small class="form-help">Entre 0 et 20</small>
+        {% for error in form.moyenne.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Statut -->
+      <div class="form-group">
+        <label for="{{ form.statut.id_for_label }}" class="form-label">
+          Statut <span style="color:#ef4444;">*</span>
+        </label>
+        {{ form.statut }}
+        {% for error in form.statut.errors %}
+          <div class="form-error"><i class="fas fa-times-circle"></i> {{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ========== BOUTONS ========== -->
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:30px;padding-top:20px;border-top:1px solid #e2e8f0;">
+      <a href="{% url 'etudiant-list' %}" class="btn-secondary">
+        <i class="fas fa-times"></i> Annuler
+      </a>
+      <button type="submit" class="btn-primary">
+        <i class="fas fa-save"></i>
+        {% if form.instance.pk %}Mettre à jour{% else %}Enregistrer{% endif %}
+      </button>
+    </div>
+
+  </form>
+
+</section>
+
+
+<style>
+  /* ===== GRILLE 2 COLONNES ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.92rem;
+  }
+
+  /* ===== STYLE DES INPUTS DJANGO ===== */
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="number"],
+  .form-group input[type="tel"],
+  .form-group input[type="date"],
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    outline: none;
+    transition: 0.2s;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+
+  .form-group input:hover,
+  .form-group select:hover {
+    border-color: #94a3b8;
+  }
+
+  /* ===== HELP TEXT ===== */
+  .form-help {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ===== ERREURS ===== */
+  .form-error {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== BOUTONS ===== */
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+  }
+
+  .btn-secondary:hover { background: #cbd5e1; }
+
+  .btn-primary {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+  }
+
+  .btn-primary:hover { background: #2563eb; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}

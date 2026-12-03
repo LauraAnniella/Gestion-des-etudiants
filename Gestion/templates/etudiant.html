@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Étudiants — EduManager{% endblock %}
+{% block page_title %}Liste des étudiants{% endblock %}
+
+{% block content %}
+<section class="table-section">
+  <div class="table-header">
+    <h3>Liste des étudiants</h3>
+    <a href="{% url 'etudiant-create' %}" class="btn-primary">
+      <i class="fas fa-plus"></i> Ajouter un étudiant
+    </a>
+  </div>
+
+  <!-- Messages de succès -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}" style="padding:10px;margin-bottom:15px;border-radius:8px;
+        background:{% if message.tags == 'success' %}#d1fae5{% else %}#fee2e2{% endif %};
+        color:{% if message.tags == 'success' %}#065f46{% else %}#991b1b{% endif %};">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Étudiant</th>
+          <th>Filière</th>
+          <th>Niveau</th>
+          <th>Moyenne</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for etudiant in etudiants %}
+        <tr>
+          <td>{{ etudiant.matricule }}</td>
+          <td>
+            <div class="student-info">
+              <img src="https://i.pravatar.cc/32?u={{ etudiant.pk }}" alt="">
+              <span>{{ etudiant.nom_complet }}</span>
+            </div>
+          </td>
+          <td>{{ etudiant.filiere.nom|default:"—" }}</td>
+          <td>{{ etudiant.get_niveau_display }}</td>
+          <td>
+            {% if etudiant.moyenne %}
+              <strong style="color:{% if etudiant.moyenne >= 10 %}#10b981{% else %}#ef4444{% endif %};">
+                {{ etudiant.moyenne }}
+              </strong>/20
+            {% else %}—{% endif %}
+          </td>
+          <td><span class="badge {{ etudiant.statut }}">{{ etudiant.get_statut_display }}</span></td>
+          <td>
+            <a href="{% url 'etudiant-detail' etudiant.pk %}" class="action-btn" title="Voir">
+              <i class="fas fa-eye"></i>
+            </a>
+            <a href="{% url 'etudiant-update' etudiant.pk %}" class="action-btn" title="Modifier">
+              <i class="fas fa-edit"></i>
+            </a>
+            <a href="{% url 'etudiant-delete' etudiant.pk %}" class="action-btn" title="Supprimer">
+              <i class="fas fa-trash"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" style="text-align:center;padding:30px;color:#64748b;">
+            <i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:8px;opacity:.4;"></i>
+            Aucun étudiant. <a href="{% url 'etudiant-create' %}">Ajouter le premier</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
